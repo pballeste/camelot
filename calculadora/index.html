@@ -15,17 +15,42 @@ h2{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;margin:21px 0 9p
 .picker{position:relative;display:grid;place-items:center;font-weight:bold;background:#192026;border:1px solid #323c43;border-radius:12px}
 .picker select{position:absolute;inset:0;opacity:0;height:100%}.picker:focus-within{outline:2px solid white}
 @media(max-width:350px){.controls>*{font-size:14px;padding:0}}
+#vinyl{width:min(100%,max(254px,39svh),370px);margin:4px auto 12px;touch-action:none;user-select:none;cursor:grab}
+svg[hidden]{display:none!important}#vinyl:not([hidden]){display:block}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#141b20;padding:4px;border-radius:15px;margin:4px 0 8px}
+.views button{font-size:15px;min-height:40px}
+.controls{grid-template-columns:52px 1fr 52px;max-width:325px;margin:auto}
+.controls button{font-size:24px}.controls select{text-align:center}
+#hint{text-align:center;font-size:13px;margin:0 0 9px;color:#ccd4db}
+#extra h2{color:var(--lime)}
+@media(max-height:720px){#vinyl{width:min(100%,248px)}}
+@media(min-width:800px){#vinyl{width:min(100%,420px)}}
 </style></head><body><main><header><a href="../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1067 150" role="img" aria-label="Harmonic DJing"><g transform="translate(3 1)"><g fill="#d2fa46"><path d="M0 115V65A65 65 0 0 1 91 6L79 40A28 28 0 1 0 40 80V115Z"/><path d="M180 33V83A65 65 0 0 1 89 142L101 108A28 28 0 1 0 140 68V33Z"/></g><path d="M15 46Q27 9 67 10M26 50Q37 22 66 22M165 102Q153 139 113 138M154 98Q143 126 114 126" fill="none" stroke="#0c1014" stroke-linecap="round" stroke-width="5.5"/><g fill="#62dfd2"><circle cx="61" cy="59" r="7"/><circle cx="119" cy="89" r="7"/><g transform="rotate(-17 90 74)"><rect x="35" y="70" width="110" height="8" rx="4"/><rect x="82" y="62" width="16" height="24" rx="3"/></g></g><g transform="translate(220 30) skewX(-12)" fill-rule="evenodd" fill="#f6f8fc"><path transform="translate(0 0)" d="M0 0H22V29H51V0H73V80H51V49H22V80H0Z" /><path transform="translate(78 20)" d="M2 8Q17 -3 35 -2Q61 -2 61 21V60H40V54Q33 62 20 62Q0 62 0 44Q0 22 39 24Q39 8 10 21ZM39 36Q19 34 21 43Q23 49 31 46Q39 44 39 36Z" /><path transform="translate(144 20)" d="M0 0H21V10Q28 -3 42 -1V21Q20 18 21 39V60H0Z" /><path transform="translate(188 20)" d="M0 0H21V7Q40 -11 54 8Q68 -7 84 0Q94 5 94 20V60H73V27Q73 10 58 23V60H37V27Q37 10 21 23V60H0Z" /><path transform="translate(287 20)" d="M32 62A32 32 0 1 1 32 -2A32 32 0 1 1 32 62ZM32 43A11.5 13 0 1 0 32 17A11.5 13 0 1 0 32 43Z" /><path transform="translate(357 20)" d="M0 0H21V7Q34 -6 49 0Q61 4 61 22V60H39V28Q39 10 21 23V60H0Z" /><path transform="translate(423 20)" d="M0 0H21V60H0ZM10 -5A11.5 10.5 0 1 1 11 -5Z" /><path transform="translate(451 20)" d="M61 9L47 24C37 11 21 17 21 30S38 49 47 36L61 51C41 73 0 61 0 30S41 -12 61 9Z" /><path fill="#d2fa46" transform="translate(529 0)" d="M0 0H32C90 0 90 80 32 80H0ZM22 19V61H30C59 61 59 19 30 19Z" /><path fill="#d2fa46" transform="translate(609 0)" d="M33 0H55V53Q55 83 26 82Q8 82 -4 70L9 55Q33 74 33 50Z" /><path fill="#d2fa46" transform="translate(669 20)" d="M0 0H21V60H0ZM10 -5A11.5 10.5 0 1 1 11 -5Z" /><path fill="#d2fa46" transform="translate(697 20)" d="M0 0H21V7Q34 -6 49 0Q61 4 61 22V60H39V28Q39 10 21 23V60H0Z" /><path fill="#d2fa46" transform="translate(763 20)" d="M43 0H64V56C64 91 22 91 1 78L9 62Q43 77 43 52C28 65 0 56 0 28S30 -10 43 5ZM32 41A12 12 0 1 0 32 17A12 12 0 1 0 32 41Z" /></g></g></svg></a><a href="../#calculadora">Voltar ao guia ↗</a></header>
 <div class="row"><h1>Calculadora harmônica</h1><button id="undo" disabled>↶ Desfazer</button></div>
-<section><div><svg id="disc" viewBox="-160 -160 320 320" aria-hidden="true">
-<circle r="106" fill="#151c21" stroke="#344047"/><circle r="98" fill="none" stroke="#293238"/>
-<g id="ring"></g><path d="M-8 -97H8L0 -107Z" fill="#fff"/><g text-anchor="middle" fill="#f6f8fc" font-weight="bold">
-<text y="-58" font-size="12" letter-spacing="2" fill="#bcc6cf">TOM ATUAL</text>
-<text id="current" y="9" font-size="70" letter-spacing="-3"></text><text id="note" y="39" font-size="17"></text>
-<text y="70" font-size="11" fill="#bcc6cf">Toque ou gire a borda</text></g></svg>
-<div class="controls"><label class="picker">Lista ▾<select id="key" aria-label="Escolher entre os 24 tons"></select></label><button id="A">A · Menor</button><button id="B">B · Maior</button></div></div>
-<div aria-live="polite"><h2 id="heading"></h2><div class="set" id="matches"></div><p>Toque em uma opção para usá-la como tom atual.</p>
-<div id="extra"><h2>Outras faixas para testar</h2><div class="set" id="jumps"></div><p>O salto é entre os tons das duas faixas. Não é preciso mudar o tom no deck. Teste uma transição curta no fone.</p></div></div></section></main>
+<section><div><div class="views"><button id="all">Roda completa</button><button id="windows">Disco</button></div><svg id="disc" viewBox="-160 -160 320 320" aria-hidden="true">
+<circle r="69" fill="#151c21" stroke="#344047"/>
+<g id="ring"></g><path d="M-6 -59H6L0 -68Z" fill="#fff"/>
+<g text-anchor="middle" fill="#f6f8fc" font-weight="bold">
+<text y="-35" font-size="10" letter-spacing="1" fill="#bcc6cf">TOM ATUAL</text>
+<text id="current" y="10" font-size="46" letter-spacing="-2"></text>
+<text id="note" y="33" font-size="13"></text></g></svg>
+<svg id="vinyl" hidden viewBox="-154 -154 308 308" aria-hidden="true"><defs>
+<radialGradient id="groove"><stop stop-color="#222829"/><stop offset="1" stop-color="#101517"/></radialGradient>
+<linearGradient id="brass"><stop stop-color="#a27038"/><stop offset=".5" stop-color="#ffe3a1"/><stop offset="1" stop-color="#976633"/></linearGradient></defs>
+<circle r="150" fill="#0b0f10"/><g id="rim"></g>
+<circle r="137" fill="url(#groove)" stroke="#454d4a"/>
+<circle r="132" stroke="#d2fa46" stroke-width=".6" fill="none"/>
+<path d="M-6 -137H6L0 -130Z" fill="#d2fa46"/>
+<g text-anchor="middle" fill="#f6f8fc" font-family="Arial, sans-serif" font-weight="bold">
+<text y="-113" font-size="10">TOM ATUAL</text>
+<text y="-38" font-size="12" letter-spacing="1">HARMONIC DJING</text><path d="M-35 -29H35" stroke="#d2fa46" stroke-width="2"/>
+<g id="slots"></g></g>
+<circle r="19" stroke="#565949" fill="#0c1010"/><circle r="15" fill="url(#brass)"/><circle r="11" stroke="#986533" stroke-width=".6" fill="none"/>
+</svg></div>
+<p id="hint"></p>
+<div class="controls"><button id="prev" aria-label="Tom anterior">−</button><select id="key" aria-label="Escolher entre os 24 tons"></select><button id="next" aria-label="Próximo tom">+</button></div></div>
+<div aria-live="polite"><h2 id="heading"></h2><div class="set" id="matches"></div><p>Toque em uma sugestão para mudar o tom atual.</p>
+<div id="extra"><h2>Elevar a energia</h2><div class="set" id="jumps"></div><p>Teste no fone uma faixa em outro tom. A energia depende também do arranjo.</p></div></div></section></main>
 <script>
 const tones=['A♭m E♭m B♭m Fm Cm Gm Dm Am Em Bm F♯m C♯m','B F♯ D♭ A♭ E♭ B♭ F C G D A E'].map(x=>x.split(' '))
 function options(n,l){return [n+l,((n+10)%12+1)+l,(n%12+1)+l,n+(l==='A'?'B':'A')]}
@@ -43,19 +68,28 @@ let key=new URLSearchParams(location.search).get('tom')
 if(!wheel.includes(key))key='8A'
 for(const k of wheel)$('key').add(new Option(k+' · '+nameOf(k),k))
 const point=(a,r)=>[Math.sin(a*Math.PI/180)*r,-Math.cos(a*Math.PI/180)*r].join(' ')
-let angle=-(parseInt(key)%12)*30,frame=0,hold=null
+let compact=new URLSearchParams(location.search).get('vista')==='disco'
+const target=()=>compact?wheel.indexOf(key)*15:-parseInt(key)*30
+const coords=[[0,-89],[-89,-6],[89,-6],[0,94],[-58,48],[58,48]]
+const rim=$('rim')
+rim.innerHTML=wheel.map((k,i)=>'<g transform="rotate('+(-15*i)+')"><path d="M-18.9 -143 Q0 -145.5 18.9 -143" fill="none" stroke="'+color(k)+'" stroke-width="11"/><path d="M0 -150V-139" stroke="#14191b" stroke-width="1.3"/></g>').join('')
+let angle=target(),frame=0,hold=null
 const delta=a=>((a%360+540)%360)-180
 const numberAt=a=>((Math.round(a/30)%12+12)%12||12)
 function draw(){
- const mode=key.slice(-1)
- $('ring').innerHTML=Array.from({length:12},(_,i)=>{
- const k=(i||12)+mode,a=i*30+angle,r=k===key?159:152,c=color(k)
- return '<g transform="rotate('+a+')"><path fill="'+c+'" d="M'+point(-14.4,109)+'L'+point(-14.4,r)+'A'+r+' '+r+' 0 0 1 '+point(14.4,r)+'L'+point(14.4,109)+'A109 109 0 0 0 '+point(-14.4,109)+'Z"/><text transform="translate(0 -130) rotate('+(-a)+')" text-anchor="middle" y="7" font-size="19" font-weight="bold" fill="#0c1014">'+k+'</text>'+'</g>'
+ if(compact){
+  rim.setAttribute('transform','rotate('+angle+')')
+  return
+ }
+ $('ring').innerHTML=wheel.map(k=>{
+  const inner=k.endsWith('A'),a=parseInt(k)*30+angle,r=inner?113:157,b=inner?71:115
+  const d='M'+point(-14.5,b)+'L'+point(-14.5,r)+'A'+r+' '+r+' 0 0 1 '+point(14.5,r)+'L'+point(14.5,b)+'A'+b+' '+b+' 0 0 0 '+point(-14.5,b)+'Z'
+  return '<g transform="rotate('+a+')"><path fill="'+color(k)+'" fill-opacity="'+(k===key?1:inner ? .80 : .96)+'" stroke="'+(k===key?'white':'#0c1014')+'" stroke-width="'+(k===key?3:1)+'" d="'+d+'"/><text transform="translate(0 -'+(inner?92:136)+') rotate('+(-a)+')" text-anchor="middle" y="6" font-size="'+(inner?16:18)+'" font-weight="bold" fill="#0c1014">'+k+'</text></g>'
  }).join('')
 }
 function snap(){
  cancelAnimationFrame(frame)
- const from=angle,turn=delta(-parseInt(key)*30-angle),start=performance.now()
+ const from=angle,turn=delta(target()-angle),start=performance.now()
  function tick(now){
   const t=Math.max(0,Math.min(1,(now-start)/190))
   angle=from+turn*(1-(1-t)**3)
@@ -69,11 +103,22 @@ function render(){
  const list=reveal(wheel.indexOf(key)),mode=key.slice(-1)
  $('key').value=key
  $('undo').disabled=!stack.length
- for(const m of ['A','B'])$(m).setAttribute('aria-pressed',m===mode)
+ $('all').setAttribute('aria-pressed',!compact)
+ $('windows').setAttribute('aria-pressed',compact)
+ $('disc').toggleAttribute('hidden',compact)
+ $('vinyl').toggleAttribute('hidden',!compact)
+ $('hint').textContent=compact?'Gire a borda ou toque em uma sugestão.':'Toque ou gire · A menor por dentro · B maior por fora'
+ if(compact){
+ const ks=list
+ $('slots').innerHTML=ks.map((k,j)=>{
+ const [x,y]=coords[j]
+ return '<g data-choice="'+j+'" transform="translate('+x+' '+y+')">'+(j?'<text y="-18" font-size="10">'+['','ANTERIOR','PRÓXIMO','RELATIVA','UM TOM','SEMITOM'][j]+'</text>':'')+'<rect x="-28" y="-13" width="56" height="28" rx="7" fill="'+color(k)+'" stroke="#060908" stroke-width="2"/><text y="7" font-size="20" fill="#111718">'+k+'</text></g>'
+ }).join('')
+ }
  $('current').textContent=key
  $('current').setAttribute('fill',color(key))
- $('note').textContent=nameOf(key)+' · '+spelled(key)+(mode==='A'?' menor':' maior')
- $('heading').textContent='Combinações com '+key
+ $('note').textContent=spelled(key)+(mode==='A'?' menor':' maior')
+ $('heading').textContent='Manter a harmonia'
  list.slice(1).forEach((k,i)=>{
  const b=$('choice'+i)
  b.style.setProperty('--tone',color(k))
@@ -82,25 +127,40 @@ function render(){
  })
  if(hold)return
  snap()
- history.replaceState(null,'','?tom='+key)
+ history.replaceState(null,'','?tom='+key+(compact?'&vista=disco':''))
 }
 for(let i=0;i<5;i++){const b=document.createElement('button');b.id='choice'+i;$(i<3?'matches':'jumps').append(b)}
 function choose(k){if(key===k)return;stack.push(key);key=k;render()}
 $('undo').onclick=()=>{if(stack.length){key=stack.pop();render()}}
 $('key').onchange=e=>choose(e.target.value)
-for(const m of ['A','B'])$(m).onclick=()=>choose(parseInt(key)+m)
-const disc=$('disc')
+function switchView(value){
+ if(hold)return
+ compact=value
+ angle=target()
+ render()
+}
+$('all').onclick=()=>switchView(false)
+$('windows').onclick=()=>switchView(true)
+$('prev').onclick=()=>choose(wheel[ring(wheel.indexOf(key)-1)])
+$('next').onclick=()=>choose(wheel[ring(wheel.indexOf(key)+1)])
+for(const id of ['disc','vinyl']){
+
+const disc=$(id)
 function degrees(e){
  const rect=disc.getBoundingClientRect()
  const x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2
- if(Math.hypot(x,y)<rect.width*.18)return null
+ if(Math.hypot(x,y)<rect.width*(compact ? .42 : .212))return null
  return Math.atan2(x,-y)*180/Math.PI
 }
 disc.onpointerdown=e=>{
+ const slot=e.target?.closest?.('[data-choice]')
+ if(compact&&slot&&!hold){choose(reveal(wheel.indexOf(key))[Number(slot.dataset.choice)]);return}
  const a=degrees(e)
  if(hold||e.button!==0||a===null)return
  cancelAnimationFrame(frame)
- hold={id:e.pointerId,start:key,origin:angle,last:a,travel:0,drag:false}
+ const box=disc.getBoundingClientRect()
+ const inner=Math.hypot(e.clientX-box.left-box.width/2,e.clientY-box.top-box.height/2)<box.width*114/320
+ hold={mode:inner?'A':'B',id:e.pointerId,start:key,origin:angle,last:a,travel:0,drag:false}
  disc.setPointerCapture(e.pointerId)
 }
 disc.onpointermove=e=>{
@@ -112,7 +172,7 @@ disc.onpointermove=e=>{
  if(!hold.drag&&Math.abs(hold.travel)<4)return
  hold.drag=true
  angle=hold.origin+hold.travel
- const next=numberAt(-angle)+hold.start.slice(-1)
+ const next=compact?wheel[ring(Math.round(angle/15))]:numberAt(-angle)+hold.mode
  if(next!==key){key=next;render()}
  draw()
 }
@@ -120,10 +180,11 @@ disc.onlostpointercapture=disc.onpointerup=disc.onpointercancel=e=>{
  if(hold?.id!==e.pointerId)return
  const start=hold.start
  if(e.type!=='pointerup')key=start
- else if(!hold.drag)key=numberAt(hold.last-hold.origin)+start.slice(-1)
+ else if(!hold.drag&&hold.last!==null)key=compact?wheel[ring(Math.round((hold.origin-hold.last)/15))]:numberAt(hold.last-hold.origin)+hold.mode
  if(key!==start)stack.push(start)
  hold=null
  render()
+}
 }
 render()
 </script></body></html>

@@ -6,6 +6,8 @@
 
 Oficina de mixagem harmônica em português para DJs que usam rekordbox, CDJ, XDJ ou controladoras. O guia combina animações, exemplos sonoros e exercícios. Na cabine, abra a calculadora, selecione o tom da faixa e teste as sugestões no fone.
 
+Na roda completa, o anel interno mostra os tons menores (A) e o externo mostra os maiores (B). A [vista Disco](https://pballeste.github.io/camelot/calculadora/?tom=8A&vista=disco) reproduz as seis janelas do protótipo.
+
 Experimente [8A, Lá menor](https://pballeste.github.io/camelot/calculadora/?tom=8A). Compare 7A, 9A e 8B. Toque numa sugestão para avançar ou use **Desfazer**.
 
 ## Materiais
@@ -38,6 +40,6 @@ node testes/calculadora.cjs
 python3 -m http.server 8080 --bind 127.0.0.1
 ~~~
 
-Abra [o guia local](http://127.0.0.1:8080/) e teste o botão da versão móvel. Confira o tom recebido, a troca A/B, o retorno pelo botão Desfazer e a reprodução dos exemplos após o toque.
+Abra [o guia local](http://127.0.0.1:8080/) e teste o botão da versão móvel. Confira o tom recebido, os dois anéis, a troca de visualização, o retorno pelo botão Desfazer e a reprodução dos exemplos após o toque.
 
 Projeto de Persival Ballesté.
