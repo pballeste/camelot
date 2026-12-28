@@ -1,0 +1,18 @@
+HARMONIC DJING   /   Calculadora harmônica   /   Protótipo 01
+Persival Ballesté • https://pballeste.github.io/camelot/#calculadora
+
+PROVA EM PAPEL
+Escolha um único PDF conforme o papel disponível. Use Harmonic-DJing-33x48.pdf para 330 × 480 mm ou Harmonic-DJing-A3-Plus.pdf para 330 × 483 mm. Imprima as duas páginas em folhas separadas, a 100%, sem ajustar à página. A3 comum tem só 297 mm no lado menor. Confira com régua a barra de 100 mm nas duas folhas. Sugestão inicial: papel cartão fosco de 300 g/m². Não use impressão frente e verso.
+
+CORTE
+Página 1: disco inferior de 300 mm. Corte o contorno e o furo de 4 mm. Preserve todas as células coloridas.
+Página 2: máscara de 284 mm. Abra as seis janelas retangulares e o furo de 4 mm antes de cortar a circunferência. Corte pelo centro da linha rosa. A cor cinza dentro das janelas é descarte.
+Para plotter: cada SVG tem uma prancheta de 320 × 320 mm. ARTE contém a impressão e CORTE contém as linhas de corte. Oculte CORTE ao imprimir sem linhas. Os SVG com sufixo -corte contêm apenas as facas. Mantenha a origem e a escala. Não aplique dois cortes no mesmo caminho. A arte de fundo tem 3 mm de sangria. Confira o registro e a largura do corte na máquina antes da tiragem.
+
+MONTAGEM
+Sobreponha a máscara ao disco com ambas as faces impressas voltadas para cima. Una pelo centro com um pino de encadernação compatível com furo de 4 mm e a espessura do conjunto. Deixe o disco girar sem folga lateral perceptível. Não cole as peças. A prévia 03-montada.svg mostra 8A. Não é um molde de corte.
+
+USO E TESTE
+Segure a máscara parada. Gire o disco inferior até alinhar o traço preto de uma marca colorida com a marca verde acima de TOM ATUAL. As 24 posições têm passo de 15 graus. Em sentido horário, após 12A vem 1B. Dentro das janelas ANTERIOR e PRÓXIMO, os vizinhos preservam a letra.
+A partir de 8A, confira 7A, 9A, 8B, 10A e 3A. As duas últimas são saltos a testar no fone. Confira as 24 posições com conferencia.csv.
+A separação mínima calculada entre áreas coloridas é 1,16 mm. A margem de cada célula além da abertura é 0,7 mm por lado. Verifique a centralização do eixo, o alinhamento, a legibilidade e o atrito em uma unidade antes da produção. A simulação digital amplia os visores e não serve de molde.
