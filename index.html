@@ -123,6 +123,16 @@ section aside{padding:13px}section li{margin-bottom:16px}
 #refs .demo,.start .demo{max-width:610px}
 @media(max-width:900px){.demo{max-width:560px;margin:18px auto}.demo p{min-height:6.5em}.demoHead{padding:10px 12px}.transport{gap:10px;padding:2px 12px}}
 @media(max-width:380px){.demo p{min-height:7.4em}.demoHead{font-size:.94rem}}
+.listen{display:flex;align-items:center;gap:12px;max-width:100%;padding:6px 0 8px;flex-wrap:wrap;line-height:1.22}
+.demo .listen{padding:4px 14px 8px}
+.listen button{display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;font-size:.95rem;color:#83e3c6;background:#152d29;border-color:#406c61;min-height:46px;white-space:nowrap}
+.listen button:before{content:'';width:15px;height:13px;box-sizing:border-box;border:3px solid currentColor;border-bottom:0;border-radius:9px 9px 0 0}
+.listen button[aria-pressed=true],.listen button:hover{background:#80e2c3;color:#121818}
+.listen span,.listen label{font-size:.9rem;color:#c6d2cc;margin:0;flex:1;min-width:100px}
+.listen label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.listen input{flex:1;min-width:60px;width:100%;height:40px;margin:0;accent-color:#80e2c3}
+#top .listen{padding-top:12px}
+@media(max-width:410px){.demo .listen{padding:4px 10px;gap:8px}.listen label{display:block}.listen input{display:block;height:30px}.listen button{font-size:.9rem}}
 </style>
 <div class="bar"><a href="#top" class="brand"><i></i> VINTAGE NIGHT</a><a href="#prep">Tutorial</a><a href="#gear">Equipamentos</a><a href="#refs">Manuais</a></div>
 <header id="top"><div class="lead"><small>OFICINA DE DJ　 /　 60 MINUTOS</small><h1>Mixagem harmônica<br>no <em>rekordbox</em></h1></div>
@@ -176,7 +186,7 @@ section aside{padding:13px}section li{margin-bottom:16px}
 <li><a href="https://downloads.support.alphatheta.com/manuals/all-in-one-dj-systems/XDJ-AZ/html/en/000COV_en/Key_Sync/Key_Sync.htm">XDJ-AZ • Key Sync</a></li>
 <li><a href="https://www.pioneerdj.com/-/media/pioneerdj/software-info/controller/ddj-flx10/ddj-flx10_hardwarediagram_rekordbox_e1.pdf#page=2">DDJ-FLX10 • diagrama para rekordbox</a></li>
 <li><a href="https://dj.studio/blog/camelot-wheel">DJ.Studio • guia de Camelot</a></li></ul>
-<p>Base didática e fichas Vintage Night • Persival Ballesté. Use suas próprias faixas. Os controles desta página são exercícios locais e não se conectam aos decks. As marcações valem durante a sessão.</p><a href="#top">Voltar ao início</a></footer>
+<p>Base didática e fichas Vintage Night • Persival Ballesté. Use suas próprias faixas. Os controles desta página são exercícios locais e não se conectam aos decks. As marcações valem durante a sessão. Os exemplos são exercícios sintetizados no navegador. Use “Ouvir exemplo” para iniciar e ajuste o volume. A comparação A/B toca 16 compassos por tomada a 124 BPM.</p><a href="#top">Voltar ao início</a></footer>
 <dialog id="cabine" aria-labelledby="cabTitle"><div class="panelhead"><h2 id="cabTitle"></h2><button id="backStudy" autofocus>Voltar à aula</button></div><div id="panels"></div></dialog><script>
 const tones=['A♭m E♭m B♭m Fm Cm Gm Dm Am Em Bm F♯m C♯m','B F♯ D♭ A♭ E♭ B♭ F C G D A E'].map(x=>x.split(' '))
 function options(n,l){return [n+l,((n+10)%12+1)+l,(n%12+1)+l,n+(l==='A'?'B':'A')]}
@@ -246,6 +256,166 @@ function openCard(i){
 }
 document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>openCard(+el.dataset.tab))
 byId('backStudy').onclick=()=>panel.close()
+const labSound=(()=>{
+const beat=60/124,seq=['8A','7A','9A','8B'],set=['8A','9A','9B','10B']
+const clamp=v=>Math.max(0,Math.min(1,v))
+function triad(k){
+ const m=k.endsWith('A'),base=48+((parseInt(k)+4)*7+(m?9:0))%12
+ return [base,base+(m?3:4),base+7]
+}
+function score(id,step,len,key,model){
+ let events=[]
+ function add(t,s,n,d,v){if(t<len-.001&&v>0)events.push({t,s,n,d:Math.min(d,len-t),v})}
+ const chord=(t,k,d,v=1)=>{const ns=triad(k);ns.forEach((n,j)=>add(t,'keys',n,d,.105*v));add(t,'bass',ns[0]-12,d,.13*v)}
+ function beatAt(t,b,level=1){
+ add(t,'kick',0,.32,.36*level)
+ if(b%2)add(t,'clap',0,.14,.125*level)
+ if(b%4===0)add(t,'hat',0,.065,.05*level)
+ }
+ function groove(bpm=124,full=true){
+ let t=0,b=0
+ while(t<len-.01){let span=60/(typeof bpm==='function'?bpm(t):bpm);beatAt(t,b,full?1:.63);if(full)add(t+span/2,'hat',0,.105,.095);t+=span;b++}
+ }
+ const selected=options(parseInt(key),key.slice(-1))
+ if(id===-1){
+ groove()
+ if(step<2)for(let b=0;b<len/beat-.1;b++){
+ let t=b*beat
+ add(t,'bass',45,.435,.26)
+ add(t,'voice',58,.424,.17*(step?1:clamp((b-4)/3)))
+ }else seq.forEach((k,i)=>chord(i*3*beat,k,(i===3?7:3)*beat-.02))
+ }else if(id===0){
+ const notes=[57,59,60,62,64,step===1?66:65,67]
+ notes.forEach((n,j)=>add(j*len/9,'keys',n,.46,.22))
+ chord(7*len/9,['8A','9A','8B'][step],len*2/9)
+ }else if(id===1||id===4||id===8){
+ const from=id===8?set[step]:key,to=id===8?set[step+1]:selected[step]
+ if(id!==1)groove(124,id===8)
+ chord(0,from,len/2);chord(len/2,to,len/2)
+ }else if(id===2){
+ groove(124,step>0);if(step>0)chord(0,set[step-1],len)
+ }else if(id===3){
+ groove()
+ if(step===0)chord(0,'8A',len)
+ if(step===1)for(let j=0;j<11;j++)add(j*beat+.18*beat*(1-clamp(j/5)),'tick',80,.07,.12)
+ if(step===2)for(let j of [0,8])add(j*beat,'tick',j?76:81,.14,.19)
+ }else if(id===5){
+ groove(124,false)
+ chord(0,model==='cdj'?(step===2?'9A':'8A'):(step===1?'8A':'3A'),len)
+ }else if(id===6){
+ if(step===0)seq.slice(0,3).forEach((k,i)=>chord(i*len/3,k,len/3))
+ else if(step===1){groove(t=>120+4*clamp(t*1.6/len));chord(0,'8A',len)}
+ else{let cut=len*.3125;chord(0,step===2?'3A':'8A',cut);chord(cut,step===2?'8A':'3A',len-cut)}
+ }else if(id===7){
+ groove()
+ for(let b=0;b<64;b++){
+ const t=b*beat
+ if(b%2===0)add(t,'bass',b<32?45:40,.77,.21)
+ if(b<32&&b%4===0)add(t,'voice',57,beat*3.4,.16)
+ if((!step||b>=32)&&b%2===0)add(t,'keys', [59,64,67,66][(b/2)%4],beat*1.5,.20)
+ }
+ }else if(id===9){if(step!==1){groove();chord(0,'8A',len)}else{add(0,'tick',72,.18,.1);add(len-.36,'tick',79,.24,.1)}}
+ return events
+}
+const tau=2*Math.PI
+function make(out,s,n,sr){
+ let seed=928,lp=0,phase=0
+ const f=440*Math.pow(2,(n-69)/12)
+ for(let j=0;j<out.length;j++){
+ const t=j/sr,p=tau*f*t
+ let x=0
+ if(s==='hat'||s==='clap'){
+ seed=(Math.imul(1664525,seed)+1013904223)>>>0
+ let a=seed/2147483648-1
+ lp+=.53*(a-lp)
+ x=(a-lp)*1.55*Math.exp(-t*(s==='hat'?37:24))
+ }else if(s==='kick')x=Math.sin(tau*(50*t+2.4*(1-Math.exp(-52*t))))*Math.exp(-11*t)
+ else if(s==='bass')x=(.72*Math.sin(p)+.28*Math.sin(2*p)+.13*Math.sin(3*p))*(.65+.35*Math.exp(-t*5))
+ else if(s==='keys')x=(Math.sin(p)+.32*Math.sin(p*2.002)+.15*Math.sin(p*3)*Math.exp(-4*t))*(.55+.45*Math.exp(-3*t))
+ else if(s==='voice'){
+ phase+=tau*f*(1+.004*Math.sin(tau*5*t))/sr
+ x=(.61*Math.sin(phase)+.24*Math.sin(phase*2)+.27*Math.sin(phase*3)+.16*Math.sin(phase*5)+.12*Math.sin(phase*6))*(.85+.15*Math.sin(17*t))
+ }else x=Math.sin(p)*Math.exp(-16*t)
+ out[j]=x*clamp(t/(s==='voice'?.047:s==='keys'?.014:.002))
+ }
+}
+let ctx,master,owner=null,mix=null,start=0,offset=0,st=null,volume=.48
+const cache=new Map()
+function stop(){
+ if(!mix)return
+ const bus=mix,now=ctx.currentTime
+ bus.gain.cancelScheduledValues(now);bus.gain.setTargetAtTime(0,now,.006)
+ bus.sources.forEach(n=>{try{n.stop(now+.035)}catch{}})
+ setTimeout(()=>bus.disconnect(),100);mix=null
+}
+function render(id,step,duration,pos){
+ stop()
+ if(!owner||owner.id!==id||ctx.state!=='running')return
+ mix=ctx.createGain();mix.connect(master);mix.sources=[]
+ const lengths=id===-1?[20*beat,16*beat,16*beat]:Array([3,4,5,3,4,3,4,2,3,3][id]).fill(duration)
+ const model=document.querySelector('[data-gear][aria-pressed="true"]').dataset.gear
+ const events=[]
+ let base=0
+ for(let j=step;j<lengths.length;j++){
+ for(const e of score(id,j,lengths[j],home.value,model)){e.t+=base;events.push(e)}
+ base+=lengths[j]
+ }
+ const queue=[]
+ for(const e of events){
+ if(e.t+e.d<=pos+.002)continue
+ const len=Math.max(.5,Math.ceil(e.d*2)/2),tag=e.s+'-'+e.n+'-'+len
+ if(!cache.has(tag)){
+ const b=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*len),ctx.sampleRate)
+ make(b.getChannelData(0),e.s,e.n,ctx.sampleRate);cache.set(tag,b)
+ if(cache.size>100)cache.delete(cache.keys().next().value)
+ }
+ const src=ctx.createBufferSource(),gain=ctx.createGain()
+ src.buffer=cache.get(tag);src.connect(gain);gain.connect(mix);mix.sources.push(src)
+ queue.push({src,gain,e})
+ }
+ start=ctx.currentTime+.025;offset=pos;st=step
+ for(const {src,gain,e} of queue){
+ const when=start+Math.max(e.t-pos,0),end=start+e.t+e.d-pos,span=end-when
+ gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(e.v,when+Math.min(.004,span*.2));gain.gain.setValueAtTime(e.v,end-Math.min(.07,span*.3));gain.gain.linearRampToValueAtTime(0,end)
+ src.start(when,Math.max(0,pos-e.t));src.stop(end)
+ }
+}
+function release(){
+ if(!owner)return
+ const old=owner;owner=null;stop();old.ui(false)
+}
+function attach(id,where,label,restart){
+ const group=document.createElement('div')
+ group.className='listen'
+ group.innerHTML='<button type="button" aria-pressed="false">Ouvir exemplo</button><label hidden>Volume <input type="range" min="0" max="100" value="48" aria-label="Volume do exemplo"></label><span></span>'
+ where.after(group)
+ const button=group.querySelector('button'),vol=group.querySelector('input'),info=group.querySelector('span')
+ const item={id,ui(on){button.textContent=on?'Silenciar':'Ouvir exemplo';button.setAttribute('aria-pressed',String(on));vol.parentNode.hidden=!on;info.hidden=on;vol.value=Math.round(volume*100)}}
+ info.textContent=label
+ button.onclick=async()=>{
+ if(owner===item){release();return}
+ try{
+ if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=volume;master.connect(ctx.destination)}
+ release();owner=item;item.ui(true)
+ await ctx.resume()
+ if(owner===item){if(ctx.state!=='running')throw Error('Audio');restart()}
+ }catch{release();info.textContent='Áudio indisponível. Tente no Safari ou Chrome.'}
+ }
+ vol.oninput=()=>{volume=Number(vol.value)/100;master.gain.setTargetAtTime(volume,ctx.currentTime,.014)}
+ return {
+ sync(running,step,len,pos){if(owner!==item)return;if(!running){stop();return}render(id,step,len,pos)},
+ next(step,len){if(owner===item&&mix){offset-=len;st=step}},
+ clock(step,pos){return owner===item&&mix&&step===st?offset+Math.max(0,ctx.currentTime-start):pos},
+ off(){if(owner===item)release()},
+ muted(){return owner!==item}
+ }
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)release()})
+window.addEventListener('pagehide',release)
+new MutationObserver(()=>{if(panel.open)release()}).observe(panel,{attributes:true,attributeFilter:['open']})
+return {attach}
+})()
+
 ;(()=>{
 const $=id=>document.getElementById(id),cv=$('film'),ctx=cv.getContext('2d'),tau=2*Math.PI,cream='#fff1d2',amber='#ffae65',mint='#71ddc4',red='#ff776c',gray='#abb9b6',dark='#101617'
 const arr=[...document.querySelectorAll('[data-scene]')],captions=[...document.querySelectorAll('.copy p')]
@@ -263,7 +433,7 @@ function disc(y,t,c,letter){
  txt(letter,223,y-56,26,c)
 }
 function decks(t,b){
- const gain=clamp((b-4)/3),hit=clamp((b-7)/2),pulse=Math.exp(-5*(b%1))
+ const gain=clamp((b-4)/3),hit=clamp((b-5)/2),pulse=Math.exp(-5*(b%1))
  txt('DOIS DECKS',30,38,26,cream);txt('124 BPM',670,38,28,amber,'right')
  for(let i=0;i<4;i++)arc(308+i*30,38,8,Math.floor(b)%4===i?cream:'#414a4a')
  line(28,70,676,70,'#343e3d')
@@ -319,6 +489,7 @@ function finder(t,b){
 let index=0,clock=0,prev=0,frame=0,visible=true
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),beat=60/124,durations=[20*beat,16*beat,16*beat]
 let playing=!reduced.matches
+const ear=labSound.attach(-1,document.querySelector('#top .steps'),'124 BPM · voz sintetizada',()=>{if(clock>=durations[index])index=0;clock=0;playing=true;update();schedule()})
 function paintFrame(){
  ctx.setTransform(cv.width/704,0,0,cv.height/482,0,0);box(0,0,704,482,'#0e1314')
  ;[decks,notesDemo,finder][index](clock,clock/beat)
@@ -334,18 +505,19 @@ function update(){
  paintFrame()
 }
 function tick(now){
- if(prev)clock+=Math.min(.1,(now-prev)/1000)
+ clock=ear.clock(index,clock+(prev?Math.min(.1,(now-prev)/1000):0))
  prev=now
- if(clock>=durations[index]){if(index===2){playing=false;clock=durations[index];update();return}index++;clock=0;update()}
+ if(clock>=durations[index]){if(index===2){playing=false;clock=durations[index];ear.off();update();return}ear.next(index+1,durations[index]);clock-=durations[index];index++;update()}
  paintFrame();frame=requestAnimationFrame(tick)
 }
-function schedule(){cancelAnimationFrame(frame);prev=0;if(playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
-arr.forEach((el,i)=>el.onclick=()=>{index=i;playing=!reduced.matches;clock=playing?0:durations[i]*.85;update();schedule()})
+function schedule(){cancelAnimationFrame(frame);prev=0;const go=playing&&visible&&!document.hidden&&!panel.open;ear.sync(go,index,durations[index],clock);if(go)frame=requestAnimationFrame(tick)}
+arr.forEach((el,i)=>el.onclick=()=>{index=i;playing=!reduced.matches||!ear.muted();clock=playing?0:durations[i]*.85;update();schedule()})
 $('play').onclick=()=>{if(clock>=durations[index]){index=0;clock=0}else if(reduced.matches&&!playing)clock=0;playing=!playing;update();schedule()}
 document.addEventListener('visibilitychange',schedule)
 if(!playing)clock=durations[0]*.85
 update();schedule()
-new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()}).observe(cv)
+new MutationObserver(schedule).observe(panel,{attributes:true,attributeFilter:['open']})
+new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible)ear.off();schedule()}).observe(cv.parentElement)
 })()
 ;(()=>{
 const $=s=>document.querySelector(s),O='#ffb36c',G='#7ce0bf',W='#fff1d2',S='#b6c7c7',R='#ff8279',D='#101516',B='#243032',Y='#e9d579'
@@ -370,7 +542,7 @@ const scenes=[
  const x=28+82*j,diff=i===1&&j===5,lit=t*9>j
  box(x,53,66,54,O);text(top[j],x+33,80,25,D)
  box(x,174,66,54,lit?(diff?R:G):B);text(diff?'Fá♯':top[j],x+33,201,25,lit?D:S)
- if(lit)line(x+33,109,x+33,121,diff?R:G,4)}
+ if(Math.floor(t*9)===j)box(x+2,235,62,6,G);if(lit)line(x+33,109,x+33,121,diff?R:G,4)}
  text(i===1?'6 de 7 notas':'7 de 7 notas',576,26,23,W,'right')
  return ['Compare as escalas a partir de Lá. Em 8A, os dois conjuntos de notas coincidem.','De 8A para 9A, só o Fá passa a Fá♯. As outras seis notas permanecem.','Em 8B, as mesmas sete notas têm outro centro, Dó. É a relativa maior de Lá menor.'][i]
 }],
@@ -396,7 +568,7 @@ const scenes=[
  let x=38+528*(i?1:t);c.save();c.beginPath();c.rect(38,49,x-38,148);c.clip();wave(38,123,528,68,G);c.restore()
  if(!i)line(x,56,x,190,O,4)
  else for(let j=0;j<11;j++){let q=38+j*48+(i===1?18*(1-ease(t*2)):0);line(q,62,q,182,j%4===0?O:W,j%4===0?4:1)}
- if(i===2){for(let j of [0,1]){let q=38+384*j;line(q,55,q,194,O,6);dot(q,58,8,O);text(j?'SAÍDA':'ENTRADA',q,215,22,O,'left')}line(38+384*t,65,38+384*t,180,W,4)}
+ if(i===2){for(let j of [0,1]){let q=38+384*j;line(q,55,q,194,O,6);dot(q,58,8,O);text(j?'SAÍDA':'ENTRADA',q,215,22,O,'left')}line(38+528*t,65,38+528*t,180,W,4)}
  else text(i?'Confira o primeiro tempo':'Am   =   8A   =   1m',300,215,25)
  return ['Analise BPM e tonalidade. Am, 8A e 1m identificam Lá menor.','Alinhe a grade aos ataques do bumbo. Confira no fone onde a frase começa.','Marque os cues no início das frases. A onda é uma ilustração da faixa.'][i]
 }],
@@ -426,7 +598,7 @@ const scenes=[
  text(['Traffic Light','Master Tempo','Key Sync','Key Shift'][i],24,31,31,W,'left')
  text(i===0?'SELEÇÃO':i===1?'ANDAMENTO':'ALTURA',576,31,21,O,'right')
  if(!i){['8A','9A','8B','3A'].forEach((k,j)=>{let x=90+140*j;badge(x,117,k,j<3&&t*5>j?G:B);text(nameOf(k),x,185,25)})}
- else{let q=ease(t*1.6),n=i===1?120+Math.round(4*q):124
+ else{let q=ease(t*1.6),n=i===1?120+Math.round(4*limit(t*1.6)):124
  text(n+' BPM',120,100,30,O);wave(27,171,183,45,O,t*5)
  line(244,67,244,211,B,3)
  let x=300+(i===1?0:(i===2?1-q:q)*220);line(300,158,520,158,S,4);dot(x,158,13,G)
@@ -469,30 +641,35 @@ const players=scenes.map(([selector,title,count,render],id)=>{
  parent.after(wrap)
  const canvas=wrap.querySelector('canvas'),ctx=canvas.getContext('2d'),caption=wrap.querySelector('p'),step=wrap.querySelector('span'),play=wrap.querySelector('button'),slider=wrap.querySelector('input')
  let elapsed=0,last=0,active=false,paused=reduced.matches,raf=0
- const duration=count*(id===7?6:4.5)
+ const span=(id===7?64:id===3?11:8)*60/124,duration=count*span
+ let segment=-1
+ const audio=labSound.attach(id,wrap.querySelector('.transport'),['Escalas e acordes','Compare os acordes','Pulso e camadas','Grade e cues','Faixa atual e próxima','Simulação de cabine','Compare os ajustes','16 compassos por tomada','As três trocas','Teste de saída'][id],()=>{elapsed=0;paused=false;refresh()})
+ function align(){segment=Math.min(count-1,Math.floor(elapsed/span));audio.sync(active&&!paused&&elapsed<duration&&!document.hidden&&!panel.open,segment,span,elapsed-segment*span)}
  function draw(){
   c=ctx;c.setTransform(2,0,0,2,0,0);box(0,0,600,250,D,0)
   const f=elapsed/duration*count,i=Math.min(count-1,Math.floor(f))
   const note=render(i,f-i)
   if(caption.textContent!==note){caption.textContent=note;step.textContent=(i+1)+' / '+count}
   slider.value=Math.round(elapsed/duration*1000)
-  const label=elapsed>=duration?'Rever':paused?'Iniciar':'Pausar'
+  const label=elapsed>=duration?'Rever':paused?(elapsed>0?'Retomar':'Iniciar'):'Pausar'
   if(play.textContent!==label){play.textContent=label;play.setAttribute('aria-label',label+' · '+title)}
  }
  function run(now){
   if(last&&now-last<32){raf=requestAnimationFrame(run);return}
-  if(last)elapsed=Math.min(duration,elapsed+Math.min(100,now-last)/1000)
+  elapsed=Math.min(duration,segment*span+audio.clock(segment,elapsed-segment*span+(last?Math.min(100,now-last)/1000:0)))
+  if(elapsed>=duration)audio.off()
+  else if(elapsed>=(segment+1)*span){segment++;audio.next(segment,span)}
   last=now;draw()
   if(elapsed<duration)raf=requestAnimationFrame(run)
  }
- function refresh(){cancelAnimationFrame(raf);last=0;draw()
+ function refresh(){cancelAnimationFrame(raf);last=0;align();draw()
   if(active&&!paused&&elapsed<duration&&!document.hidden&&!panel.open)raf=requestAnimationFrame(run)
  }
  play.onclick=()=>{if(elapsed>=duration){elapsed=0;paused=false}else paused=!paused;refresh()}
  slider.oninput=()=>{paused=true;elapsed=duration*Number(slider.value)/1000;refresh()}
- const observer=new IntersectionObserver(entries=>{active=entries[0].intersectionRatio>=.38;refresh()},{threshold:[0,.38],rootMargin:'0px 0px -70px 0px'})
+ const observer=new IntersectionObserver(entries=>{active=entries[0].intersectionRatio>=.22;if(!active)audio.off();refresh()},{threshold:[0,.22],rootMargin:'0px 0px -70px 0px'})
  observer.observe(wrap)
- function reset(){paused=reduced.matches;elapsed=paused?duration/count*.9:0;refresh()}
+ function reset(){paused=reduced.matches&&audio.muted();elapsed=paused?duration/count*.9:0;refresh()}
  reset();return {refresh,reset}
 })
 const sync=()=>players.forEach(p=>p.refresh())
