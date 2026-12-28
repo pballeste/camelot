@@ -112,6 +112,17 @@ section aside{padding:13px}section li{margin-bottom:16px}
 .bar{padding:10px 0}
 }
 @media(max-width:365px){#top .steps button{font-size:.82rem}#top .steps{gap:3px}#top .steps #play{flex-basis:42px}}
+.demo{background:#101516;border:1px solid #424f4c;border-radius:13px;margin:22px 0;overflow:hidden;width:100%;min-width:0}
+.demoHead,.transport{display:flex;align-items:center;gap:12px;padding:10px 15px}
+.demoHead{border-bottom:1px solid #32403e;justify-content:space-between;font-size:1rem}
+.demoHead span{font-size:.92rem;color:#b6c7c7;white-space:nowrap;font-variant-numeric:tabular-nums}
+.demo canvas{display:block;width:100%;height:auto}
+.demo p{margin:0!important;line-height:1.45;font-size:1rem;padding:4px 15px 14px;min-height:5.5em;color:#f4e9d2}
+.transport{padding:4px 14px}.transport button{font-size:1rem;min-width:84px;padding:6px;color:#ffbb78}.transport button:hover{color:#111}
+.transport input{width:100%;min-width:0;height:44px;cursor:pointer;accent-color:#ffae65;touch-action:pan-y}
+#refs .demo,.start .demo{max-width:610px}
+@media(max-width:900px){.demo{max-width:560px;margin:18px auto}.demo p{min-height:6.5em}.demoHead{padding:10px 12px}.transport{gap:10px;padding:2px 12px}}
+@media(max-width:380px){.demo p{min-height:7.4em}.demoHead{font-size:.94rem}}
 </style>
 <div class="bar"><a href="#top" class="brand"><i></i> VINTAGE NIGHT</a><a href="#prep">Tutorial</a><a href="#gear">Equipamentos</a><a href="#refs">Manuais</a></div>
 <header id="top"><div class="lead"><small>OFICINA DE DJ　 /　 60 MINUTOS</small><h1>Mixagem harmônica<br>no <em>rekordbox</em></h1></div>
@@ -335,5 +346,160 @@ document.addEventListener('visibilitychange',schedule)
 if(!playing)clock=durations[0]*.85
 update();schedule()
 new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()}).observe(cv)
+})()
+;(()=>{
+const $=s=>document.querySelector(s),O='#ffb36c',G='#7ce0bf',W='#fff1d2',S='#b6c7c7',R='#ff8279',D='#101516',B='#243032',Y='#e9d579'
+const limit=t=>Math.max(0,Math.min(1,t)),ease=t=>limit(t)**2*(3-2*limit(t))
+let c
+function box(x,y,w,h,col,r=7){c.fillStyle=col;c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);c.fill()}
+function line(x,y,X,H,col,w=3){c.beginPath();c.moveTo(x,y);c.lineTo(X,H);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function dot(x,y,r,col){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()}
+function text(s,x,y,z=24,col=W,a='center',max=580){c.font='bold '+z+'px Arial,sans-serif';c.fillStyle=col;c.textAlign=a;c.textBaseline='middle';c.fillText(s,x,y,max)}
+function badge(x,y,s,col,w=118){box(x-w/2,y-27,w,54,col,10);text(s,x,y,28,col===B?W:D,'center',w-8)}
+function wire(x,y,X,H,t,col){line(x,y,X,H,'#4a5859',5);const f=ease(t);line(x,y,x+(X-x)*f,y+(H-y)*f,col,5);dot(x+(X-x)*f,y+(H-y)*f,8,col)}
+function wave(x,y,w,h,col,phase=0){for(let i=0;i<w;i+=6){let a=h*(.12+.48*Math.exp(-(i%48)/10)+.36*Math.abs(Math.sin(i*.031+phase)*Math.cos(i*.15)));line(x+i,y-a,x+i,y+a,col,4)}}
+function keyset(){let k=home.value;return options(parseInt(k),k.slice(-1))}
+const kcolor=k=>paint(k)
+const gear=()=>document.querySelector('[data-gear][aria-pressed="true"]').dataset.gear
+const scenes=[
+['#intro article:first-child h2','Notas em comum',3,(i,t)=>{
+ const top=['Lá','Si','Dó','Ré','Mi','Fá','Sol'],k=['8A','9A','8B'][i]
+ text('Lá menor   ·   8A',24,26,25,O,'left')
+ text(['Lá menor   ·   8A','Mi menor   ·   9A','Dó maior   ·   8B'][i],24,146,25,G,'left')
+ for(let j=0;j<7;j++){
+ const x=28+82*j,diff=i===1&&j===5,lit=t*9>j
+ box(x,53,66,54,O);text(top[j],x+33,80,25,D)
+ box(x,174,66,54,lit?(diff?R:G):B);text(diff?'Fá♯':top[j],x+33,201,25,lit?D:S)
+ if(lit)line(x+33,109,x+33,121,diff?R:G,4)}
+ text(i===1?'6 de 7 notas':'7 de 7 notas',576,26,23,W,'right')
+ return ['Compare as escalas a partir de Lá. Em 8A, os dois conjuntos de notas coincidem.','De 8A para 9A, só o Fá passa a Fá♯. As outras seis notas permanecem.','Em 8B, as mesmas sete notas têm outro centro, Dó. É a relativa maior de Lá menor.'][i]
+}],
+['#intro .dial','Caminhos na roda',4,(i,t)=>{
+ const k=keyset(),a=k[0].endsWith('A'),p=[[300,a?149:63],[91,a?102:25+5],[509,a?102:30],[300,a?63:149]]
+ const points=[[300,a?155:47],[92,103],[508,103],[300,a?47:155]]
+ for(let j=1;j<4;j++){let [x,y]=points[j];wire(...points[0],x,y,i===j?t*1.6:0,i===j?kcolor(k[j]):B)}
+ points.forEach(([x,y],j)=>badge(x,y,k[j],j===0||i===j?kcolor(k[j]):B,126))
+ text(nameOf(k[0])+'   /   '+nameOf(k[i]),300,220,26)
+ return ['Mesmo código. Experimente uma transição mais longa.','Uma posição no sentido anti-horário. Mantenha a letra.','Uma posição no sentido horário. Depois de 12 vem 1.','Troque de anel sem mudar o número. Ouça a mudança de modo.'][i].replace(/^/,k[0]+' → '+k[i]+'. ')
+}],
+['.start nav','Plano de treino',5,(i,t)=>{
+ let times=[0,10,20,30,45,60],names=['Preparar','Escolher','Tocar','Comparar','Montar']
+ let x=36+8.8*(times[i]+(times[i+1]-times[i])*t)
+ text(names[i],30,36,32,W,'left');text(times[i]+' a '+times[i+1]+' min',570,36,25,O,'right')
+ for(let j=0;j<5;j++){let p=36+8.8*times[j],w=8.8*(times[j+1]-times[j]);box(p,82,w-5,86,B);wave(p+6,125,w-15,38,j===i?O:j<i?G:'#667476',j)}
+ line(x,72,x,181,W,3);times.forEach(v=>text(v,36+8.8*v,208,24,S))
+ return ['Selecione dez músicas e marque os pontos de entrada e saída.','Escolha uma faixa vizinha e uma relativa para comparar.','Teste a passagem no equipamento que você usa.','Repita o mesmo par com dois pontos de entrada.','Toque quatro faixas e avalie as três transições.'][i]
+}],
+['#prep h2','Da análise ao cue',3,(i,t)=>{
+ text(['Análise da faixa','Grade de batidas','Entrada e saída'][i],24,28,26,W,'left');text('124 BPM   ·   8A',576,28,24,O,'right')
+ wave(38,123,528,68,'#435051')
+ let x=38+528*(i?1:t);c.save();c.beginPath();c.rect(38,49,x-38,148);c.clip();wave(38,123,528,68,G);c.restore()
+ if(!i)line(x,56,x,190,O,4)
+ else for(let j=0;j<11;j++){let q=38+j*48+(i===1?18*(1-ease(t*2)):0);line(q,62,q,182,j%4===0?O:W,j%4===0?4:1)}
+ if(i===2){for(let j of [0,1]){let q=38+384*j;line(q,55,q,194,O,6);dot(q,58,8,O);text(j?'SAÍDA':'ENTRADA',q,215,22,O,'left')}line(38+384*t,65,38+384*t,180,W,4)}
+ else text(i?'Confira o primeiro tempo':'Am   =   8A   =   1m',300,215,25)
+ return ['Analise BPM e tonalidade. Am, 8A e 1m identificam Lá menor.','Alinhe a grade aos ataques do bumbo. Confira no fone onde a frase começa.','Marque os cues no início das frases. A onda é uma ilustração da faixa.'][i]
+}],
+['#wheel aside','Escolha pelo ouvido',4,(i,t)=>{
+ const k=keyset()
+ text('DECK 1',24,30,23,S,'left');badge(100,98,k[0],kcolor(k[0]),140);text('124 BPM',100,159,24)
+ for(let j=0;j<4;j++){let y=30+j*51
+ box(225,y-21,346,44,j===i?'#29413b':B)
+ text(k[j],245,y,24,kcolor(k[j]),'left');text(nameOf(k[j]),371,y,23);text([124,123,125,124][j]+' BPM',552,y,22,j===i?G:S,'right')}
+ dot(206,30+51*(i?i-1+ease(t*3):0),8,G)
+ text('Exemplo de biblioteca',300,228,21,S)
+ return [k[0]+' tem o mesmo tom e BPM. Confira se as vozes têm espaço.',k[1]+' é vizinha. Acelere de 123 para 124 BPM com Master Tempo.',k[2]+' é a outra vizinha. Reduza de 125 para 124 BPM e ouça o baixo.',k[3]+' troca o modo. Compare o clima com as duas faixas anteriores.'][i]
+}],
+['#gear menu','Fluxo de cabine',3,(i,t)=>{
+ const g=gear(),a={
+ cdj:[['USB','MASTER','CUE'],['Abra a playlist exportada no CDJ-3000X.','Confirme qual player é o master. Ele fornece a referência de tom.','Confira o tom em verde e escute a próxima faixa antes da troca.']],
+ xdj:[['MASTER','KEY SYNC','RESET'],['Na XDJ-AZ, identifique o master e ouça o segundo deck.','Use KEY SYNC no segundo deck. Compare o timbre antes e depois.','Pressione KEY SYNC de novo para restaurar o tom original.']],
+ ddj:[['PC / MAC','KEY SYNC','SHIFT'],['Abra o modo Performance com a DDJ-FLX10 conectada.','Ouça o deck 2 e teste KEY SYNC com o deck 1 como master.','Use SHIFT + KEY SYNC para restaurar o tom original.']]
+ }[g]
+ text({cdj:'CDJ-3000X',xdj:'XDJ-AZ',ddj:'DDJ-FLX10'}[g],28,27,27,W,'left');text('SIMULAÇÃO',572,27,21,S,'right')
+ for(let j=0;j<2;j++){let x=125+350*j;dot(x,117,67,B);dot(x,117,54,D);dot(x,117,26,j?G:O);dot(x+43*Math.cos(t*6.28),117+43*Math.sin(t*6.28),5,W);text(j?'2':'1',x,117,25,D)}
+ for(let j=0;j<9;j++){let h=20+40*Math.abs(Math.sin(j*2+t*8));box(236+15*j,150-h,9,h,j<4?O:G,2)}
+ a[0].forEach((s,j)=>{box(25+185*j,190,177,47,i===j?O:B);text(s,113+185*j,214,23,i===j?D:W)})
+ return a[1][i]
+}],
+['#gear article:nth-child(2) h2','Quatro funções',4,(i,t)=>{
+ text(['Traffic Light','Master Tempo','Key Sync','Key Shift'][i],24,31,31,W,'left')
+ text(i===0?'SELEÇÃO':i===1?'ANDAMENTO':'ALTURA',576,31,21,O,'right')
+ if(!i){['8A','9A','8B','3A'].forEach((k,j)=>{let x=90+140*j;badge(x,117,k,j<3&&t*5>j?G:B);text(nameOf(k),x,185,25)})}
+ else{let q=ease(t*1.6),n=i===1?120+Math.round(4*q):124
+ text(n+' BPM',120,100,30,O);wave(27,171,183,45,O,t*5)
+ line(244,67,244,211,B,3)
+ let x=300+(i===1?0:(i===2?1-q:q)*220);line(300,158,520,158,S,4);dot(x,158,13,G)
+ text(i===1?'8A · Am':i===2?(q<.5?'3A · B♭m':'8A · Am'):(q<.5?'8A · Am':'3A · B♭m'),413,99,29,G)
+ text(['','Tom preservado','Exemplo: −1 semitom','+1 semitom'][i],411,211,23)}
+ return ['O destaque sugere candidatas. A seleção exibida é ilustrativa e depende da configuração.','Mude o andamento de 120 para 124 BPM. Com Master Tempo, o tom continua em Lá menor.','Com master em 8A, uma possibilidade é baixar 3A em um semitom. O ajuste é automático.','Suba 8A em um semitom manualmente. O resultado é 3A, mesmo sem alterar o BPM.'][i]
+}],
+['#mix h2','Duas entradas',2,(i,t)=>{
+ text(i?'B   /   Entrada pela bateria':'A   /   Melodias sobrepostas',22,28,27,W,'left')
+ let x=110+t*456
+ for(let j=0;j<16;j++){let p=110+j*28.5;line(p,71,p,211,'#384446',1);if(j%4===0)text(j+1,p,60,21,S)}
+ text('Saída',18,107,22,O,'left');text('Entra',18,168,22,G,'left')
+ box(110,85,228,46,O);text('Voz',224,108,24,D)
+ box(338,85,228,46,B);text('Bateria',452,108,23)
+ box(110,145,228,46,i?B:R);text(i?'Bateria':'Melodia',224,168,23,i?W:D)
+ box(338,145,228,46,G);text('Melodia',452,168,23,D)
+ line(x,78,x,200,W,4);text('Compasso '+Math.min(16,1+Math.floor(t*16))+' de 16',300,222,24)
+ return i?'Com o cue na bateria, a nova melodia entra depois da voz. Compare a clareza.':'A melodia entra sobre a voz. Ouça se elas competem nos primeiros oito compassos.'
+}],
+['#set h2','Três passagens',3,(i,t)=>{
+ let keys=['8A','9A','9B','10B'],x=[78,226,374,522],y=[135,135,62,62]
+ for(let j=0;j<3;j++)wire(x[j],y[j],x[j+1],y[j+1],j<i?1:j===i?t*1.5:0,G)
+ keys.forEach((k,j)=>{badge(x[j],y[j],k,j<=i||j===i+1&&t>.45?kcolor(k):B,102);text(nameOf(k),x[j],y[j]+50,24,W)})
+ text(['Vizinha','Relativa maior','Vizinha'][i],300,223,25,O)
+ return ['Am → Em. Avance uma posição no anel menor.','Em → G. Mantenha o número 9 e passe ao anel maior.','G → D. Avance uma posição no anel maior e finalize o mini-set.'][i]
+}],
+['#refs small','Antes de sair',3,(i,t)=>{
+ const x=[91,300,509];for(let j=0;j<2;j++)wire(x[j],100,x[j+1],100,j<i-1?1:i===j+1?t*2:0,G)
+ x.forEach((p,j)=>{box(p-67,42,134,117,j===i?'#38433f':B);text(['PC','USB','DECK'][j],p,81,27,j<=i?G:S);for(let a=0;a<3;a++)box(p-40,109+a*11,80,5,j<i||j===i&&t*4>a?O:'#485252',2)})
+ text(['Preparar','Exportar','Conferir'][i],300,208,28)
+ return ['Abra a playlist e confira os cues e as tonalidades no rekordbox.','Aguarde o fim da exportação antes de ejetar o dispositivo.','Teste o USB no modelo da cabine. Carregue uma faixa e confira os cues e o tom.'][i]
+}]
+]
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const players=scenes.map(([selector,title,count,render],id)=>{
+ const parent=$(selector),wrap=document.createElement('div')
+ wrap.className='demo'
+ wrap.setAttribute('role','group');wrap.setAttribute('aria-label',title)
+ wrap.innerHTML='<div class="demoHead"><b>'+title+'</b><span></span></div><canvas width="1200" height="500" aria-hidden="true"></canvas><div class="transport"><button type="button"></button><input type="range" min="0" max="1000" value="0" aria-label="Posição da animação"></div><p></p>'
+ parent.after(wrap)
+ const canvas=wrap.querySelector('canvas'),ctx=canvas.getContext('2d'),caption=wrap.querySelector('p'),step=wrap.querySelector('span'),play=wrap.querySelector('button'),slider=wrap.querySelector('input')
+ let elapsed=0,last=0,active=false,paused=reduced.matches,raf=0
+ const duration=count*(id===7?6:4.5)
+ function draw(){
+  c=ctx;c.setTransform(2,0,0,2,0,0);box(0,0,600,250,D,0)
+  const f=elapsed/duration*count,i=Math.min(count-1,Math.floor(f))
+  const note=render(i,f-i)
+  if(caption.textContent!==note){caption.textContent=note;step.textContent=(i+1)+' / '+count}
+  slider.value=Math.round(elapsed/duration*1000)
+  const label=elapsed>=duration?'Rever':paused?'Iniciar':'Pausar'
+  if(play.textContent!==label){play.textContent=label;play.setAttribute('aria-label',label+' · '+title)}
+ }
+ function run(now){
+  if(last&&now-last<32){raf=requestAnimationFrame(run);return}
+  if(last)elapsed=Math.min(duration,elapsed+Math.min(100,now-last)/1000)
+  last=now;draw()
+  if(elapsed<duration)raf=requestAnimationFrame(run)
+ }
+ function refresh(){cancelAnimationFrame(raf);last=0;draw()
+  if(active&&!paused&&elapsed<duration&&!document.hidden&&!panel.open)raf=requestAnimationFrame(run)
+ }
+ play.onclick=()=>{if(elapsed>=duration){elapsed=0;paused=false}else paused=!paused;refresh()}
+ slider.oninput=()=>{paused=true;elapsed=duration*Number(slider.value)/1000;refresh()}
+ const observer=new IntersectionObserver(entries=>{active=entries[0].intersectionRatio>=.38;refresh()},{threshold:[0,.38],rootMargin:'0px 0px -70px 0px'})
+ observer.observe(wrap)
+ function reset(){paused=reduced.matches;elapsed=paused?duration/count*.9:0;refresh()}
+ reset();return {refresh,reset}
+})
+const sync=()=>players.forEach(p=>p.refresh())
+document.addEventListener('visibilitychange',sync)
+new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['open']})
+new MutationObserver(()=>{players[1].reset();players[4].reset()}).observe($('#question'),{childList:true})
+document.querySelectorAll('[data-gear]').forEach(el=>el.addEventListener('click',()=>players[5].reset()))
+reduced.addEventListener('change',()=>players.forEach(p=>p.reset()))
 })()
 </script></html>
