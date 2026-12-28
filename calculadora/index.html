@@ -1,0 +1,81 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0c1014"><title>Calculadora harmônica • Harmonic DJing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1014;color:#f6f8fc;font:16px Arial,sans-serif;--lime:#d2fa46;--aqua:#62dfd2}
+main{max-width:490px;margin:auto;padding:max(12px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{border-bottom:1px solid #303840;margin-bottom:14px;padding-bottom:8px}header svg{width:min(46vw,190px);display:block}a{color:var(--aqua);text-decoration:none;font-weight:700;font-size:14px;padding:10px 0}
+h1{font-size:clamp(19px,5.6vw,26px);letter-spacing:-.8px;margin:0}button,select{cursor:pointer;font:bold 16px Arial;color:inherit;background:#192026;border:1px solid #323c43;border-radius:12px;min-height:46px;touch-action:manipulation}
+button:active{background:#303a3f}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:2px}
+#undo{color:var(--aqua);font-size:14px;background:none;border:0;padding:0 2px}#undo:disabled{color:#838e97;cursor:default}
+#disc{width:min(100%,max(254px,39svh),370px);margin:4px auto 12px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;display:block}
+#disc:active{cursor:grabbing}.controls{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px}select{text-align:center;width:100%;padding:0 4px}button[aria-pressed=true]{background:var(--lime);color:#10151a;border-color:var(--lime)}
+h2{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;margin:21px 0 9px;color:var(--aqua)}.set{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.set button{padding:10px 0;font-size:15px}.set b{color:var(--tone);font-size:26px;margin-right:5px;letter-spacing:-1px}.set span{display:block;font-weight:400;font-size:14px;color:#d5dce1;margin-top:3px}
+#jumps{grid-template-columns:1fr 1fr}p{font-size:14px;color:#abb8c1;line-height:1.45;margin:10px 0 0}#extra h2{color:#c6cfd5;margin-top:16px}
+@media(max-height:720px){header{margin:0;padding:0}#disc{width:min(100%,248px)}h2,#extra h2{margin:12px 0 6px}.set button{padding:6px 0}.set b{font-size:23px}p{font-size:13px;margin-top:6px}}
+@media(min-width:800px){main{max-width:940px}section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}#disc{width:min(100%,420px)}h1{font-size:30px}.set button{padding:18px 0}}
+</style></head><body><main><header><a href="../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1067 150" role="img" aria-label="Harmonic DJing"><g transform="translate(3 1)"><g fill="#d2fa46"><path d="M0 115V65A65 65 0 0 1 91 6L79 40A28 28 0 1 0 40 80V115Z"/><path d="M180 33V83A65 65 0 0 1 89 142L101 108A28 28 0 1 0 140 68V33Z"/></g><path d="M15 46Q27 9 67 10M26 50Q37 22 66 22M165 102Q153 139 113 138M154 98Q143 126 114 126" fill="none" stroke="#0c1014" stroke-linecap="round" stroke-width="5.5"/><g fill="#62dfd2"><circle cx="61" cy="59" r="7"/><circle cx="119" cy="89" r="7"/><g transform="rotate(-17 90 74)"><rect x="35" y="70" width="110" height="8" rx="4"/><rect x="82" y="62" width="16" height="24" rx="3"/></g></g><g transform="translate(220 30) skewX(-12)" fill-rule="evenodd" fill="#f6f8fc"><path transform="translate(0 0)" d="M0 0H22V29H51V0H73V80H51V49H22V80H0Z" /><path transform="translate(78 20)" d="M2 8Q17 -3 35 -2Q61 -2 61 21V60H40V54Q33 62 20 62Q0 62 0 44Q0 22 39 24Q39 8 10 21ZM39 36Q19 34 21 43Q23 49 31 46Q39 44 39 36Z" /><path transform="translate(144 20)" d="M0 0H21V10Q28 -3 42 -1V21Q20 18 21 39V60H0Z" /><path transform="translate(188 20)" d="M0 0H21V7Q40 -11 54 8Q68 -7 84 0Q94 5 94 20V60H73V27Q73 10 58 23V60H37V27Q37 10 21 23V60H0Z" /><path transform="translate(287 20)" d="M32 62A32 32 0 1 1 32 -2A32 32 0 1 1 32 62ZM32 43A11.5 13 0 1 0 32 17A11.5 13 0 1 0 32 43Z" /><path transform="translate(357 20)" d="M0 0H21V7Q34 -6 49 0Q61 4 61 22V60H39V28Q39 10 21 23V60H0Z" /><path transform="translate(423 20)" d="M0 0H21V60H0ZM10 -5A11.5 10.5 0 1 1 11 -5Z" /><path transform="translate(451 20)" d="M61 9L47 24C37 11 21 17 21 30S38 49 47 36L61 51C41 73 0 61 0 30S41 -12 61 9Z" /><path fill="#d2fa46" transform="translate(529 0)" d="M0 0H32C90 0 90 80 32 80H0ZM22 19V61H30C59 61 59 19 30 19Z" /><path fill="#d2fa46" transform="translate(609 0)" d="M33 0H55V53Q55 83 26 82Q8 82 -4 70L9 55Q33 74 33 50Z" /><path fill="#d2fa46" transform="translate(669 20)" d="M0 0H21V60H0ZM10 -5A11.5 10.5 0 1 1 11 -5Z" /><path fill="#d2fa46" transform="translate(697 20)" d="M0 0H21V7Q34 -6 49 0Q61 4 61 22V60H39V28Q39 10 21 23V60H0Z" /><path fill="#d2fa46" transform="translate(763 20)" d="M43 0H64V56C64 91 22 91 1 78L9 62Q43 77 43 52C28 65 0 56 0 28S30 -10 43 5ZM32 41A12 12 0 1 0 32 17A12 12 0 1 0 32 41Z" /></g></g></svg></a><a href="../#calculadora">Voltar ao guia ↗</a></header>
+<div class="row"><h1>Calculadora harmônica</h1><button id="undo" disabled>↶ Desfazer</button></div>
+<section><div><svg id="disc" viewBox="-160 -160 320 320" aria-hidden="true">
+<circle r="106" fill="#151c21" stroke="#344047"/><circle r="98" fill="none" stroke="#293238"/>
+<g id="ring"></g><g text-anchor="middle" fill="#f6f8fc" font-weight="bold">
+<text y="-58" font-size="12" letter-spacing="2" fill="#bcc6cf">TOM ATUAL</text>
+<text id="current" y="9" font-size="70" letter-spacing="-3"></text><text id="note" y="39" font-size="17"></text>
+<text y="70" font-size="11" fill="#bcc6cf">Toque ou gire</text></g></svg>
+<div class="controls"><select id="key" aria-label="Tom atual"></select><button id="A">A · Menor</button><button id="B">B · Maior</button></div></div>
+<div aria-live="polite"><h2 id="heading"></h2><div class="set" id="matches"></div><p>Toque em uma opção para usá-la como tom atual.</p>
+<div id="extra"><h2>Saltos para testar no fone</h2><div class="set" id="jumps"></div><p>Ouça a voz e o baixo juntos antes de abrir o canal.</p></div></div></section></main>
+<script>
+const tones=['A♭m E♭m B♭m Fm Cm Gm Dm Am Em Bm F♯m C♯m','B F♯ D♭ A♭ E♭ B♭ F C G D A E'].map(x=>x.split(' '))
+function options(n,l){return [n+l,((n+10)%12+1)+l,(n%12+1)+l,n+(l==='A'?'B':'A')]}
+function nameOf(k){return tones[k.endsWith('A')?0:1][parseInt(k)-1]}
+const spelled=k=>{const n=nameOf(k);return ['Lá','Si','Dó','Ré','Mi','Fá','Sol'][n.charCodeAt(0)-65]+n.slice(1).replace('m','')}
+const palette=["69d3bc","74bcda","99aaf1","c1a0df","e395b0","f08b74","ffa567","f4bd58","e9d579","bbd36e","92c987","7ad0af"]
+const wheel=Array.from({length:24},(_,i)=>i%12+1+(i<12?'A':'B'))
+const ring=i=>(i%24+24)%24
+function reveal(i){
+ const k=wheel[ring(i)],n=parseInt(k),l=k.slice(-1)
+ return [...options(n,l),((n+1)%12+1)+l,((n+6)%12+1)+l]
+}
+const $=id=>document.getElementById(id),color=k=>'#'+palette[parseInt(k)%12],stack=[]
+let key=new URLSearchParams(location.search).get('tom')
+if(!wheel.includes(key))key='8A'
+for(const k of wheel)$('key').add(new Option(k+' · '+nameOf(k),k))
+const point=(a,r)=>[Math.sin(a*Math.PI/180)*r,-Math.cos(a*Math.PI/180)*r].join(' ')
+function render(){
+ const list=reveal(wheel.indexOf(key)),mode=key.slice(-1)
+ $('key').value=key
+ $('undo').disabled=!stack.length
+ for(const m of ['A','B'])$(m).setAttribute('aria-pressed',m===mode)
+ $('current').textContent=key
+ $('current').setAttribute('fill',color(key))
+ $('note').textContent=nameOf(key)+' · '+spelled(key)+(mode==='A'?' menor':' maior')
+ $('heading').textContent='Combinações com '+key
+ $('ring').innerHTML=Array.from({length:12},(_,i)=>{
+ const k=(i||12)+mode,a=i*30,r=k===key?159:152,c=color(k)
+ return '<g transform="rotate('+a+')"><path fill="'+c+'" d="M'+point(-14.4,109)+'L'+point(-14.4,r)+'A'+r+' '+r+' 0 0 1 '+point(14.4,r)+'L'+point(14.4,109)+'A109 109 0 0 0 '+point(-14.4,109)+'Z"/><text transform="translate(0 -130) rotate('+(-a)+')" text-anchor="middle" y="7" font-size="19" font-weight="bold" fill="#0c1014">'+k+'</text>'+(k===key?'<path d="M-8 -101H8L0 -91Z" fill="'+c+'"/>':'')+'</g>'
+ }).join('')
+ list.slice(1).forEach((k,i)=>{
+ const b=$('choice'+i)
+ b.style.setProperty('--tone',color(k))
+ b.innerHTML='<b>'+k+'</b>'+nameOf(k)+'<span>'+['Anterior','Próximo','Relativa','Um tom acima','Semitom acima'][i]+'</span>'
+ b.onclick=()=>choose(k)
+ })
+ history.replaceState(null,'','?tom='+key)
+}
+for(let i=0;i<5;i++){const b=document.createElement('button');b.id='choice'+i;$(i<3?'matches':'jumps').append(b)}
+function choose(k){if(key===k)return;stack.push(key);key=k;render()}
+$('undo').onclick=()=>{if(stack.length){key=stack.pop();render()}}
+$('key').onchange=e=>choose(e.target.value)
+for(const m of ['A','B'])$(m).onclick=()=>choose(parseInt(key)+m)
+let hold=null
+const disc=$('disc')
+function pick(e){
+ const r=disc.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2
+ if(Math.hypot(x,y)<r.width*.29||Math.hypot(x,y)>r.width*.54)return
+ const n=(Math.round(Math.atan2(x,-y)*6/Math.PI)+12)%12||12,k=n+key.slice(-1)
+ if(k!==key){key=k;render()}
+}
+disc.onpointerdown=e=>{if(hold||e.button!==0)return;hold={id:e.pointerId,start:key};disc.setPointerCapture(e.pointerId);pick(e)}
+disc.onpointermove=e=>{if(hold?.id===e.pointerId)pick(e)}
+disc.onlostpointercapture=disc.onpointerup=disc.onpointercancel=e=>{if(hold?.id!==e.pointerId)return;if(hold.start!==key)stack.push(hold.start);hold=null;render()}
+render()
+</script></body></html>
