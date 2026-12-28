@@ -16,3 +16,33 @@ for (const [i,key] of wheel.entries()) {
   assert.deepEqual(reveal(i),expected)
 }
 console.log('24 tons e 144 posições conferidos na calculadora móvel e na tabela de montagem.')
+
+const elements = {}
+const node = () => ({style:{setProperty(){}},setAttribute(){},add(){},append(){},
+  setPointerCapture(){},getBoundingClientRect(){return {left:0,top:0,width:320,height:320}}})
+const doc={getElementById:id=>elements[id]??=node(),createElement:node}
+const mock={document:doc,Option:function(){},location:{search:'?tom=11A'},history:{replaceState(){}},
+  cancelAnimationFrame(){},matchMedia:()=>({matches:true})}
+new Function(...Object.keys(mock),js)(...Object.values(mock))
+const {disc,current,undo}=elements
+function event(a,type='pointerup'){
+  return {type,pointerId:1,button:0,clientX:160+130*Math.sin(a*Math.PI/180),clientY:160-130*Math.cos(a*Math.PI/180)}
+}
+assert.equal(current.textContent,'11A')
+disc.onpointerdown(event(170))
+disc.onpointermove(event(-160))
+assert.equal(current.textContent,'10A')
+disc.onpointermove(event(-130))
+disc.onpointerup(event(-130))
+assert.equal(current.textContent,'9A')
+undo.onclick()
+assert.equal(current.textContent,'11A')
+disc.onpointerdown(event(30))
+disc.onpointerup(event(30))
+assert.equal(current.textContent,'12A')
+disc.onpointerdown(event(0))
+disc.onpointermove(event(-30))
+assert.equal(current.textContent,'1A')
+disc.onpointercancel(event(-30,'pointercancel'))
+assert.equal(current.textContent,'12A')
+console.log('Giro, toque, desfazer e cancelamento conferidos.')
